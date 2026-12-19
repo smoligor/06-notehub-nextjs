@@ -34,6 +34,11 @@ export default function NotesClient() {
   const notes = data?.notes ?? [];
   const totalPages = data?.totalPages ?? 0;
 
+  // After deleting the last note on the last page, go back to the new last page.
+  if (data && totalPages >= 1 && page > totalPages) {
+    setPage(totalPages);
+  }
+
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
